@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investimenti Passivi — From Zero to Hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --ink: #1a1612;
+    --card: #ffffff;
+    --accent1: #c2410c;   /* terracotta */
+    --accent2: #2563eb;   /* blu elettrico */
+    --accent3: #059669;   /* verde smeraldo */
+    --accent4: #d97706;   /* ambra */
+    --muted: #78716c;
+    --border: #e0d9ce;
+    --tag-bg: #fef3c7;
+    --tag-text: #92400e;
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #5a1e0b 0%, #9a3412 38%, #c2410c 70%, #ea7a1f 100%);
+    color: #fef6ec;
+    padding: 88px 40px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -60px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fbbf24 0%, transparent 65%);
+    opacity: 0.28;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 8%;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fdba74 0%, transparent 70%);
+    opacity: 0.22;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(254,246,236,.16);
+    border: 1px solid rgba(254,246,236,.3);
+    color: #fef6ec;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(2.8rem, 7vw, 4.6rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -.015em;
+    margin-bottom: 22px;
+  }
+  .hero h1 span {
+    color: #fcd34d;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero p {
+    font-size: 1.12rem;
+    color: #fce4cf;
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .hero-meta {
+    margin-top: 34px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-size: .85rem;
+    color: #f4c9a8;
+    font-weight: 400;
+  }
+  .hero-meta strong { color: #fef6ec; font-weight: 600; }
+
+  /* ─── NAV ─── */
+  .sticky-nav {
+    background: rgba(245,242,235,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+  }
+  .sticky-nav ul {
+    max-width: 860px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+  .sticky-nav ul::-webkit-scrollbar { display: none; }
+  .sticky-nav a {
+    display: block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .sticky-nav a:hover { background: var(--ink); color: #f5f2eb; }
+
+  /* ─── MAIN ─── */
+  main { max-width: 860px; margin: 0 auto; padding: 56px 40px; }
+
+  section { margin-bottom: 72px; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--accent1);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: #fff0eb;
+    padding: 3px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+  }
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--ink);
+  }
+  p { margin-bottom: 14px; color: #3a3530; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .card-accent-left {
+    border-left: 4px solid var(--accent1);
+  }
+  .card-accent-blue {
+    border-left: 4px solid var(--accent2);
+  }
+  .card-accent-green {
+    border-left: 4px solid var(--accent3);
+  }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    background: linear-gradient(135deg, #fff8f5 0%, #fef3e7 100%);
+    border: 1.5px solid #fcd9c0;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 24px 0;
+    font-style: italic;
+    color: #7c4a1a;
+    font-size: .97rem;
+    line-height: 1.6;
+  }
+  .callout::before { content: '"'; font-size: 2.5rem; line-height: 1; float: left; margin-right: 10px; color: var(--accent1); font-style: normal; font-family: Georgia, serif; margin-top: -6px; }
+
+  /* ─── GRID ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* ─── CHART CONTAINER ─── */
+  .chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 24px 0;
+  }
+  .chart-wrap canvas { width: 100% !important; }
+  .chart-title {
+    font-family: 'Syne', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  /* ─── STAT PILLS ─── */
+  .stat-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .stat-pill {
+    flex: 1;
+    min-width: 140px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .stat-pill .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-pill .lbl { font-size: .78rem; color: var(--muted); font-weight: 500; }
+
+  /* ─── TABLE ─── */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  thead th {
+    background: var(--ink);
+    color: #f5f2eb;
+    font-family: 'Syne', sans-serif;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child { border-radius: 0 8px 0 0; }
+  tbody tr:nth-child(odd) { background: #faf9f7; }
+  tbody tr:nth-child(even) { background: #fff; }
+  tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+  }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+
+  /* ─── LIST ─── */
+  ul.styled, ol.styled { padding-left: 0; list-style: none; }
+  ul.styled li, ol.styled li {
+    padding: 8px 0 8px 24px;
+    border-bottom: 1px solid #f0ece6;
+    position: relative;
+    color: #3a3530;
+    counter-increment: item;
+  }
+  ul.styled li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent1);
+    font-weight: 700;
+  }
+  ol.styled { counter-reset: item; }
+  ol.styled li::before {
+    content: counter(item) '.';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .82rem;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 10px 12px 10px 36px;
+    position: relative;
+    border-bottom: 1px solid #f0ece6;
+    font-size: .95rem;
+  }
+  .checklist li::before {
+    content: '□';
+    position: absolute;
+    left: 8px;
+    color: var(--accent2);
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  /* ─── WARNING BOX ─── */
+  .warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: .9rem;
+    color: #78350f;
+    margin: 16px 0;
+  }
+  .warning strong { color: #92400e; }
+
+  /* ─── RULE HIGHLIGHT ─── */
+  .rule-highlight {
+    background: var(--ink);
+    color: #f5f2eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .rule-highlight span { color: var(--accent1); }
+
+  /* ─── SIMULATORI ─── */
+  .sim-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .sim-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 28px;
+    background: var(--ink);
+    color: #f5f2eb;
+  }
+  .sim-icon { font-size: 1.8rem; line-height: 1; }
+  .sim-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .sim-sub { font-size: .82rem; color: #8a8277; }
+  .sim-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (max-width: 600px) { .sim-controls { grid-template-columns: 1fr; } }
+  .sim-control {
+    padding: 16px 24px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .sim-control:nth-child(even) { border-right: none; }
+  .sim-control label {
+    display: block;
+    font-size: .82rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .sim-control label strong { color: var(--ink); font-size: .9rem; }
+  input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent2);
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    transition: background .15s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { background: var(--ink); }
+  .sim-results {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .sim-result-pill {
+    flex: 1;
+    min-width: 120px;
+    padding: 18px 20px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    background: #faf9f7;
+  }
+  .sim-result-pill:last-child { border-right: none; }
+  .sim-result-pill.accent-blue { background: #eff6ff; }
+  .sim-result-pill.accent-green { background: #f0fdf4; }
+  .sim-result-pill.accent-orange { background: #fff7ed; }
+  .sim-result-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .accent-blue .sim-result-val { color: var(--accent2); }
+  .accent-green .sim-result-val { color: var(--accent3); }
+  .accent-orange .sim-result-val { color: var(--accent1); }
+  .sim-result-lbl { font-size: .75rem; color: var(--muted); font-weight: 500; }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    text-align: center;
+    font-size: .82rem;
+    color: var(--muted);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  section { animation: fadeUp .5s ease both; }
+  section:nth-child(1) { animation-delay: .05s; }
+  section:nth-child(2) { animation-delay: .1s; }
+  section:nth-child(3) { animation-delay: .15s; }
+  section:nth-child(4) { animation-delay: .2s; }
+  section:nth-child(5) { animation-delay: .25s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">From Zero to Hero</div>
+    <h1>Investimenti<br><span>Passivi</span></h1>
+    <p>Guida completa: dalle basi assolute alla pratica. Cosa sono azioni ed ETF, asset allocation, obbligazioni, simulatori interattivi e checklist operativa.</p>
+    <div class="hero-meta">
+      <span><strong>14</strong> sezioni · <strong>3</strong> simulatori</span>
+      <span><strong>Da zero</strong> a investitore consapevole</span>
+      <span>Fiscalità <strong>Italia / Svizzera</strong></span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <ul>
+    <li><a href="#s0">🌱 Parti da zero</a></li>
+    <li><a href="#s1">Prima di investire</a></li>
+    <li><a href="#s2">Aspettative</a></li>
+    <li><a href="#s3">Attivo vs Passivo</a></li>
+    <li><a href="#s4">ETF</a></li>
+    <li><a href="#s6">Asset Allocation</a></li>
+    <li><a href="#s7">DCA vs Lump Sum</a></li>
+    <li><a href="#s8">Broker</a></li>
+    <li><a href="#s9">Bond</a></li>
+    <li><a href="#s11">Perché i mercati salgono</a></li>
+    <li><a href="#s12">Interesse composto</a></li>
+    <li><a href="#s13">BTP & Fondo Pensione</a></li>
+    <li><a href="#s14">Errori comuni</a></li>
+    <li><a href="#simulatori">🎛️ Simulatori</a></li>
+    <li><a href="#s10">Checklist</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- 0. PER CHI PARTE DA ZERO -->
+  <section id="s0">
+    <div class="section-header">
+      <span class="section-num" style="background:#ecfdf5; color:var(--accent3)">START</span>
+      <h2>Per chi parte da zero</h2>
+    </div>
+    <p style="font-size:1.05rem">Se non hai mai investito e i termini "azione", "ETF", "obbligazione" ti sembrano un'altra lingua — questa sezione è per te. Niente gergo, nessuna conoscenza data per scontata.</p>
+
+    <h3>Perché dovrei investire? Non basta risparmiare?</h3>
+    <div class="card card-accent-left">
+      <p>Risparmiare è il primo passo, ma c'è un problema: <strong>i soldi fermi perdono valore ogni anno.</strong> Si chiama inflazione — i prezzi salgono, e con gli stessi euro compri sempre meno.</p>
+      <p style="margin-bottom:0">Con un'inflazione media del 2–3% annuo, <strong>€10.000 lasciati sul conto valgono solo ~€7.400 reali dopo 10 anni.</strong> Non hai perso soldi sul conto: hai perso potere d'acquisto. Investire serve a non farti erodere i risparmi dal tempo.</p>
+    </div>
+
+    <!-- CHART: potere d'acquisto eroso -->
+    <div class="chart-wrap">
+      <div class="chart-title">💶 Cosa succede a €10.000 fermi sul conto (inflazione 2,5%)</div>
+      <canvas id="chartInflation" height="240"></canvas>
+    </div>
+
+    <div class="callout">
+      Investire non significa rischiare tutto al casinò. Significa mettere i tuoi soldi a lavorare per te, invece di lasciarli fermi a perdere valore.
+    </div>
+
+    <h3>"Mettere i soldi a lavorare" — cosa vuol dire davvero?</h3>
+    <p>Quando investi, presti o affidi i tuoi soldi ad attività che producono valore: aziende che vendono prodotti, stati che costruiscono infrastrutture, imprese che assumono persone. In cambio, una parte del valore che generano torna a te. È così che il denaro cresce senza che tu lavori di più.</p>
+
+    <h3>Il dizionario essenziale</h3>
+    <p>I quattro mattoni che devi conoscere prima di tutto il resto:</p>
+
+    <div class="grid-2">
+      <div class="card" style="border-top:4px solid var(--accent2)">
+        <h3 style="margin-top:0">📈 Azione</h3>
+        <p style="font-size:.95rem">Una <strong>piccola quota di proprietà di un'azienda</strong>. Se compri un'azione Apple, possiedi una frazione minuscola di Apple. Se l'azienda cresce e vale di più, la tua azione vale di più. Se distribuisce gli utili, ricevi una parte (il <em>dividendo</em>).</p>
+        <p style="font-size:.88rem; color:var(--muted); margin-bottom:0">⚠️ Rischio alto: una singola azienda può anche fallire e azzerare il tuo investimento.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent3)">
+        <h3 style="margin-top:0">🏦 Obbligazione (Bond)</h3>
+        <p style="font-size:.95rem">Un <strong>prestito che fai tu</strong> a uno stato o a un'azienda. Loro ti restituiscono i soldi dopo un certo tempo, più gli interessi (la <em>cedola</em>). È più prevedibile di un'azione: sai quanto e quando ti torna.</p>
+        <p style="font-size:.88rem; color:var(--muted); margin-bottom:0">✅ Rischio più basso, ma anche rendimento più basso.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent1)">
+        <h3 style="margin-top:0">🧺 ETF</h3>
+        <p style="font-size:.95rem">Un <strong>"paniere" che contiene tante azioni (o obbligazioni) tutte insieme</strong>. Invece di comprare una singola azienda, con un solo ETF ne compri migliaia in un colpo solo. Se una va male, le altre compensano.</p>
+        <p style="font-size:.88rem; color:var(--muted); margin-bottom:0">✅ È lo strumento principale dell'investitore "pigro" e intelligente.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent4)">
+        <h3 style="margin-top:0">📊 Indice</h3>
+        <p style="font-size:.95rem">Un <strong>listino che misura l'andamento di un gruppo di aziende</strong>. Per esempio l'MSCI World segue ~1.400 grandi aziende di tutto il mondo. Un ETF "segue" un indice: ne copia il contenuto.</p>
+        <p style="font-size:.88rem; color:var(--muted); margin-bottom:0">💡 "Comprare l'indice mondiale" = comprare un pezzo dell'economia globale.</p>
+      </div>
+    </div>
+
+    <h3>Mettiamo tutto insieme con un'analogia</h3>
+    <div class="card card-accent-blue">
+      <p>Immagina un <strong>cesto di frutta mista</strong>. 🧺</p>
+      <p>Comprare una <strong>singola azione</strong> è come comprare una sola mela: se quella mela è marcia, hai perso tutto. Comprare un <strong>ETF</strong> è come comprare l'intero cesto: mele, pere, banane, arance. Se una mela è marcia, non importa — hai tutto il resto.</p>
+      <p style="margin-bottom:0">L'<strong>indice</strong> è la ricetta del cesto (quali frutti e in che proporzione), e l'<strong>ETF</strong> è il cesto vero che compri seguendo quella ricetta. Investire sull'indice mondiale = comprare un cesto che contiene un pezzettino di quasi ogni azienda importante del pianeta.</p>
+    </div>
+
+    <h3>Ma non è una scommessa? Perché dovrebbe salire?</h3>
+    <p>Questa è la domanda giusta. La risposta breve: <strong>perché stai investendo nel progresso umano.</strong> Le aziende del mondo, nel loro insieme, producono ogni anno più valore — grazie a più persone, più tecnologia, più conoscenza accumulata. Nel breve periodo i mercati ballano (crisi, panico, euforia), ma sul lungo periodo seguono questa crescita reale.</p>
+    <div class="rule-highlight">
+      📉➡️📈 Ci saranno anni brutti, anche molto brutti. Ma <span>ogni singolo crollo nella storia è stato poi recuperato</span>. Il segreto non è essere fortunati: è restare investiti a lungo. <a href="#s11" style="color:var(--accent1)">Approfondisci più sotto →</a>
+    </div>
+
+    <h3>Le 3 regole d'oro per chi inizia</h3>
+    <ol class="styled">
+      <li><strong>Prima la sicurezza:</strong> tieni da parte 3–6 mesi di spese (fondo emergenza) <em>prima</em> di investire un solo euro.</li>
+      <li><strong>Solo soldi che non ti servono a breve:</strong> investi solo ciò che puoi lasciare lì per almeno 10 anni senza toccarlo.</li>
+      <li><strong>Poco e costante batte tanto e perfetto:</strong> versare €200 ogni mese in automatico vale più che aspettare "il momento giusto" che non arriva mai.</li>
+    </ol>
+
+    <div class="warning">
+      <strong>Da ricordare:</strong> questa guida è materiale informativo, non consulenza finanziaria personalizzata. Per scelte importanti sulla tua situazione specifica, vale la pena confrontarsi con un consulente indipendente.
+    </div>
+  </section>
+
+  <!-- 1. PRIMA DI INVESTIRE -->
+  <section id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Prima di investire:<br>le domande giuste</h2>
+    </div>
+    <p>Investire non è automaticamente la soluzione giusta. Prima di mettere un euro da parte, bisogna rispondere onestamente a queste domande:</p>
+    <div class="grid-2">
+      <div class="card card-accent-left">
+        <h3>Snapshot attuale</h3>
+        <ul class="styled">
+          <li>Quanto guadagno? Qual è il mio potenziale futuro?</li>
+          <li>Quanto spendo? Dove vanno i soldi?</li>
+          <li>Quanto ho già messo da parte?</li>
+        </ul>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>Quando NON investire</h3>
+        <ul class="styled">
+          <li>Sei giovane → investi su te stesso prima</li>
+          <li>Hai problemi di spesa → risolvili prima</li>
+          <li>Non hai un fondo di emergenza</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule-highlight">
+      💡 Se non hai un cashflow positivo consistente, <span>non è ancora il momento</span>. Prima si ottimizzano entrate e uscite.
+    </div>
+    <h3>Le 4 domande fondamentali prima di iniziare</h3>
+    <ol class="styled">
+      <li><strong>Per cosa investo?</strong> Pensione integrativa, anticipo pensionamento, difesa dall'inflazione, obiettivo specifico</li>
+      <li><strong>Orizzonte temporale?</strong> Minimo 10 anni. Sotto i 10 anni, gli strumenti finanziari non fanno per te</li>
+      <li><strong>Quanta volatilità psicologica reggo?</strong> Non teoricamente — davvero</li>
+      <li><strong>Quanto tempo voglio dedicarci?</strong> Vuoi che sia un lavoro o una cosa automatica?</li>
+    </ol>
+  </section>
+
+  <!-- 2. ASPETTATIVE -->
+  <section id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Aspettative realistiche</h2>
+    </div>
+    <p>Questo è il punto che più sorprende i principianti.</p>
+    <div class="stat-row">
+      <div class="stat-pill"><div class="val" style="color:var(--accent3)">~5%</div><div class="lbl">Ritorno lordo annuo atteso</div></div>
+      <div class="stat-pill"><div class="val" style="color:var(--accent4)">2–3%</div><div class="lbl">Inflazione attesa</div></div>
+      <div class="stat-pill"><div class="val" style="color:var(--accent2)">~2–3%</div><div class="lbl">Ritorno reale netto</div></div>
+      <div class="stat-pill"><div class="val" style="color:var(--accent1)">10+</div><div class="lbl">Anni di orizzonte minimo</div></div>
+    </div>
+
+    <!-- CHART: Crescita composta -->
+    <div class="chart-wrap">
+      <div class="chart-title">📈 Crescita di €10.000 nel tempo (diversi tassi)</div>
+      <canvas id="chartGrowth" height="280"></canvas>
+    </div>
+
+    <div class="warning">
+      <strong>⚠️ I ritorni NON sono lineari.</strong> Ci sono anni a -30% e anni a +25%. Non si investe per diventare ricchi in fretta, ma per difendere il potere d'acquisto nel lungo periodo.
+    </div>
+    <div class="callout">
+      Investire è come giocare tutti i numeri sul tavolo della roulette, sapendo che il banco siamo noi — la società umana che continua a creare valore.
+    </div>
+  </section>
+
+  <!-- 3. ATTIVO VS PASSIVO -->
+  <section id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Investimento attivo vs passivo</h2>
+    </div>
+
+    <!-- CHART: SPIVA doughnut -->
+    <div class="chart-wrap">
+      <div class="chart-title">📊 SPIVA Scorecard — Fondi attivi che sottoperformano il mercato (10+ anni)</div>
+      <canvas id="chartSpiva" height="220"></canvas>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="border-top: 4px solid var(--accent1)">
+        <h3>❌ Investimento Attivo</h3>
+        <ul class="styled">
+          <li>Richiede molto tempo → è un lavoro vero</li>
+          <li>&gt;90% dei fondi attivi sottoperforma su 10+ anni</li>
+          <li>Il "skill-luck dilemma": non sai se sei bravo o fortunato</li>
+          <li>Ha senso solo se vuoi farne un lavoro serio</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top: 4px solid var(--accent3)">
+        <h3>✅ Investimento Passivo</h3>
+        <ul class="styled">
+          <li>Si basa sull'Efficient Market Hypothesis (EMH)</li>
+          <li>Strategia: "buy the whole market, hold forever"</li>
+          <li>Effort quasi zero una volta impostata</li>
+          <li>Batte statisticamente la maggior parte degli attivi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ETF -->
+  <section id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>ETF: come sceglierli</h2>
+    </div>
+    <p>Un <strong>ETF (Exchange Traded Fund)</strong> è un fondo suddiviso in quote, quotato in borsa. I parametri per sceglierlo bene:</p>
+
+    <!-- CHART: Impatto TER -->
+    <div class="chart-wrap">
+      <div class="chart-title">💸 Impatto del TER su €10.000 investiti per 30 anni (rendimento lordo 5%)</div>
+      <canvas id="chartTer" height="260"></canvas>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Parametro</th><th>Cosa cercare</th><th>Soglia</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>TER</strong> — costo annuo</td>
+            <td>Più basso è meglio. È la leva più concreta che hai.</td>
+            <td><span class="badge badge-green">0.05–0.25%</span></td>
+          </tr>
+          <tr>
+            <td><strong>AUM</strong> — dimensione</td>
+            <td>Replica più precisa, spread più stretto, liquidità maggiore</td>
+            <td><span class="badge badge-green">&gt;500M€</span></td>
+          </tr>
+          <tr>
+            <td><strong>Domicilio</strong></td>
+            <td>Vantaggi fiscali su withholding tax</td>
+            <td><span class="badge badge-blue">Irlanda / Lux</span></td>
+          </tr>
+          <tr>
+            <td><strong>Replica</strong></td>
+            <td>Fisica = il fondo compra davvero i titoli</td>
+            <td><span class="badge badge-green">Fisica preferita</span></td>
+          </tr>
+          <tr>
+            <td><strong>Acc vs Dist</strong></td>
+            <td>Accumulazione → dividendi reinvestiti, fiscalità differita</td>
+            <td><span class="badge badge-amber">Acc per Italia</span></td>
+          </tr>
+          <tr>
+            <td><strong>Tracking Error</strong></td>
+            <td>Quanto l'ETF si discosta dall'indice. Deve essere minimo.</td>
+            <td><span class="badge badge-green">Il più basso</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Indici principali</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indice</th><th>Cosa copre</th><th>ETF esempio</th></tr></thead>
+        <tbody>
+          <tr><td>MSCI World</td><td>23 paesi sviluppati (~1400 aziende)</td><td>IWDA, SWDA</td></tr>
+          <tr><td>MSCI ACWI</td><td>Sviluppati + Emergenti</td><td>ISAC</td></tr>
+          <tr><td>FTSE All-World</td><td>Equivalente ACWI (FTSE)</td><td><strong>VWCE</strong> ⭐</td></tr>
+          <tr><td>MSCI Emerging Markets</td><td>Solo mercati emergenti</td><td>EIMI</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CHART: Market cap mondiale -->
+    <div class="chart-wrap">
+      <div class="chart-title">🌍 Distribuzione Market Cap Mondiale</div>
+      <canvas id="chartMarket" height="260"></canvas>
+    </div>
+  </section>
+
+  <!-- 5. ASSET ALLOCATION -->
+  <section id="s6">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Asset Allocation</h2>
+    </div>
+    <p>L'asset allocation è la decisione più importante — più di quale singolo ETF scegliere.</p>
+
+    <!-- CHART: Asset class doughnut -->
+    <div class="chart-wrap">
+      <div class="chart-title">🎯 Esempio di Asset Allocation conservativa bilanciata</div>
+      <canvas id="chartAllocation" height="260"></canvas>
+    </div>
+
+    <h3>Il fondo di emergenza</h3>
+    <div class="card card-accent-green">
+      <div class="rule-highlight" style="margin:0">
+        💰 Tieni da <span>3 a 12 mesi</span> di spese su un conto separato, intoccabile, prima di investire qualsiasi cosa.
+      </div>
+      <div style="margin-top:16px; display:flex; gap:24px; flex-wrap:wrap">
+        <div>
+          <p style="font-weight:600; margin-bottom:4px; color:#065f46">→ 3-6 mesi se:</p>
+          <ul class="styled" style="font-size:.9rem">
+            <li>Lavoro dipendente stabile</li>
+            <li>Spese flessibili</li>
+            <li>Cash flow molto positivo</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-weight:600; margin-bottom:4px; color:#991b1b">→ 6-12 mesi se:</p>
+          <ul class="styled" style="font-size:.9rem">
+            <li>Lavoro autonomo o instabile</li>
+            <li>Spese rigide</li>
+            <li>Cash flow stretto</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Le asset class a confronto</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Asset class</th><th>Orizzonte</th><th>Volatilità</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Azioni (ETF globale)</strong></td><td>10+ anni</td><td><span class="badge badge-red">Alta</span></td><td>Miglior scelta sul lungo periodo. Hedge naturale contro inflazione.</td></tr>
+          <tr><td><strong>Bond (obbligazioni)</strong></td><td>3–10 anni</td><td><span class="badge badge-amber">Media</span></td><td>Contrappeso alle azioni. Attenzione alla duration nei periodi di tassi alti.</td></tr>
+          <tr><td><strong>Cash / Liquidità</strong></td><td>0–3 anni</td><td><span class="badge badge-green">Bassa</span></td><td>Fondo emergenza + obiettivi a breve termine.</td></tr>
+          <tr><td><strong>REITs</strong></td><td>5–10 anni</td><td><span class="badge badge-amber">Media</span></td><td>Immobiliare passivo. Dividendi storicamente buoni.</td></tr>
+          <tr><td><strong>Crypto</strong></td><td>Incerto</td><td><span class="badge badge-red">Molto alta</span></td><td>Max single-digit % del portafoglio.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. DCA vs LUMP SUM -->
+  <section id="s7">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>DCA vs Lump Sum</h2>
+    </div>
+    <!-- CHART: DCA vs Lump Sum simulazione -->
+    <div class="chart-wrap">
+      <div class="chart-title">📅 Simulazione: DCA mensile vs Lump Sum su 10 anni (€1.000/mese, rendimento medio 5%)</div>
+      <canvas id="chartDCA" height="280"></canvas>
+    </div>
+    <div class="grid-2">
+      <div class="card card-accent-blue">
+        <h3>Lump Sum</h3>
+        <p>Matematicamente più efficiente. Se hai €50.000 da investire, investirli tutti oggi ha in media ritorni superiori all'investirli a rate.</p>
+        <span class="badge badge-green">Migliore in termini di rendimento atteso</span>
+      </div>
+      <div class="card card-accent-left">
+        <h3>DCA — Dollar Cost Averaging</h3>
+        <p>Statisticamente inferiore al lump sum, ma ha due vantaggi enormi: è <strong>psicologicamente sostenibile</strong> e si adatta a chi risparmia man mano.</p>
+        <span class="badge badge-amber">Consigliato per chi inizia</span>
+      </div>
+    </div>
+    <div class="rule-highlight">
+      ⏰ Non aspettare "il momento giusto" per entrare. <span>Non esiste.</span> Un piano sostenibile psicologicamente batte un piano ottimale che poi si abbandona al primo -20%.
+    </div>
+  </section>
+
+  <!-- 7. BROKER -->
+  <section id="s8">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Scegliere il broker</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Broker</th><th>Migliore per</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Interactive Brokers</strong> ⭐</td>
+            <td>Svizzera, patrimoni medi-alti</td>
+            <td>Currency conversion ~$2 fissi. Multi-valuta reale. Accesso a ogni borsa. UI tecnica.</td>
+          </tr>
+          <tr>
+            <td><strong>De Giro</strong></td>
+            <td>Italia, principianti</td>
+            <td>Semplice. Gestisce in base currency automaticamente.</td>
+          </tr>
+          <tr>
+            <td><strong>Directa</strong></td>
+            <td>Italia</td>
+            <td>Opzione italiana apprezzata dalla community.</td>
+          </tr>
+          <tr>
+            <td><strong>Fineco</strong></td>
+            <td>Italia, PAC</td>
+            <td>Ottimo per piano accumulo. Competitivo sopra €1M (private banking).</td>
+          </tr>
+          <tr>
+            <td><strong>SwissQuote</strong></td>
+            <td>Svizzera</td>
+            <td>Broker svizzero. Fee più alte di IB.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>VT vs VWCE — quale ETF scegliere</h3>
+    <div class="grid-2">
+      <div class="card">
+        <p><span class="badge badge-green">VT</span> <strong>Vanguard Total World</strong></p>
+        <ul class="styled" style="margin-top:10px; font-size:.9rem">
+          <li>TER 0.07% — il più basso</li>
+          <li>Spread ~$0.01 su NYSE Arca</li>
+          <li>Dalla Svizzera: recupero withholding tax 15%</li>
+          <li>⚠️ Non UCITS → problemi fiscali per residenti italiani</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p><span class="badge badge-blue">VWCE</span> <strong>Vanguard FTSE All-World Acc</strong></p>
+        <ul class="styled" style="margin-top:10px; font-size:.9rem">
+          <li>TER 0.22% — ottimo per Europa</li>
+          <li>Domicilio Irlanda (UCITS)</li>
+          <li>Accumulazione → fiscalità differita</li>
+          <li>✅ Consigliato per residenti italiani</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. BOND -->
+  <section id="s9">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Obbligazioni (Bond)</h2>
+    </div>
+    <p>Un Bond è un <strong>contratto di prestito</strong>: presti soldi a qualcuno, ti vengono restituiti con interessi dopo una durata prestabilita.</p>
+
+    <!-- CHART: prezzo/tassi -->
+    <div class="chart-wrap">
+      <div class="chart-title">📉 Relazione Tassi di Interesse ↔ Prezzo del Bond (Bond 10 anni emesso a 3%)</div>
+      <canvas id="chartBond" height="260"></canvas>
+    </div>
+
+    <div class="rule-highlight">
+      📐 La regola fondamentale: <span>Tassi salgono → prezzi Bond scendono</span> · Tassi scendono → prezzi Bond salgono
+    </div>
+
+    <h3>Effetto leva della duration</h3>
+    <div class="chart-wrap">
+      <div class="chart-title">⚡ Sensibilità al tasso: stesso movimento (-1%), diversa duration</div>
+      <canvas id="chartDuration" height="220"></canvas>
+    </div>
+
+    <h3>Rating del credito</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rating S&P</th><th>Categoria</th><th>Rischio</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AAA, AA, A</strong></td><td>Alta qualità</td><td><span class="badge badge-green">Basso</span></td></tr>
+          <tr><td><strong>BBB</strong></td><td>Investment grade (soglia minima)</td><td><span class="badge badge-amber">Medio</span></td></tr>
+          <tr><td><strong>BB, B</strong></td><td>Speculativo ("junk")</td><td><span class="badge badge-red">Alto</span></td></tr>
+          <tr><td><strong>CCC e sotto</strong></td><td>Alto rischio di default</td><td><span class="badge badge-red">Molto alto</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Bond singolo vs ETF di Bond</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Bond singolo</th><th>ETF di Bond</th></tr></thead>
+        <tbody>
+          <tr><td>Rendimento a scadenza</td><td><span class="badge badge-green">Garantito*</span></td><td><span class="badge badge-amber">Non garantito</span></td></tr>
+          <tr><td>Diversificazione</td><td><span class="badge badge-red">No</span></td><td><span class="badge badge-green">Sì</span></td></tr>
+          <tr><td>Liquidità</td><td><span class="badge badge-amber">Media</span></td><td><span class="badge badge-green">Alta</span></td></tr>
+          <tr><td>Strategia</td><td>Porta a maturity</td><td>Segue una strategia (es. 3–7 anni)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.82rem; color:var(--muted)">*Escludendo default dell'emittente</p>
+  </section>
+
+  <!-- 11. PERCHÉ I MERCATI SALGONO -->
+  <section id="s11">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Perché i mercati salgono nel tempo</h2>
+    </div>
+    <div class="callout">
+      Investire in un ETF azionario mondiale significa investire nell'umanità. Compri una quota di migliaia di aziende in tutto il mondo che impiegano persone, usano tecnologia, producono beni e servizi.
+    </div>
+    <div class="grid-2" style="margin-bottom:20px">
+      <div class="card card-accent-blue">
+        <h3>1. Crescita della popolazione</h3>
+        <p>Più persone = più lavoratori, più consumatori, più domanda. Il PIL mondiale cresce in parte semplicemente perché ci sono più esseri umani che producono e consumano.</p>
+      </div>
+      <div class="card card-accent-green">
+        <h3>2. Progresso tecnologico</h3>
+        <p>Ogni generazione produce di più con meno. Un contadino del 1800 sfamava 4 persone; uno di oggi ne sfama 150. La tecnologia è un moltiplicatore permanente della produttività.</p>
+      </div>
+      <div class="card card-accent-left">
+        <h3>3. Accumulo di conoscenza</h3>
+        <p>La conoscenza non si distrugge. Ogni scoperta, ogni processo migliorato, ogni tecnologia inventata si accumula su quello che c'era prima. È un processo composto, come gli interessi.</p>
+      </div>
+      <div class="card" style="border-left: 4px solid var(--accent4)">
+        <h3>Dalla crescita ai prezzi</h3>
+        <p>Se un'azienda produce più valore → genera più profitti → vale di più → il prezzo delle azioni sale. Il mercato aggregato è uno specchio dell'economia reale nel lungo periodo.</p>
+      </div>
+    </div>
+    <div class="rule-highlight">
+      🌍 Le recessioni, i crash, le guerre — tutto è temporaneo. Il grafico su 100 anni è una linea che sale, con tante cicatrici. <span>Ogni crollo nella storia è stato recuperato.</span> Non è ottimismo: è la struttura dell'economia umana.
+    </div>
+
+    <!-- CHART: S&P 500 simulato su 50 anni con crash storici -->
+    <div class="chart-wrap">
+      <div class="chart-title">📈 Crescita simulata del mercato mondiale — crash storici e recupero</div>
+      <canvas id="chartHistory" height="280"></canvas>
+    </div>
+
+    <h3>Regola del 72</h3>
+    <div class="card card-accent-blue">
+      <p>Dividi <strong>72</strong> per il tasso di rendimento annuo per sapere in quanti anni raddoppia il capitale.</p>
+      <div class="stat-row" style="margin-top:16px">
+        <div class="stat-pill"><div class="val" style="color:var(--accent3)">~10</div><div class="lbl">anni al 7%</div></div>
+        <div class="stat-pill"><div class="val" style="color:var(--accent2)">~14</div><div class="lbl">anni al 5%</div></div>
+        <div class="stat-pill"><div class="val" style="color:var(--accent4)">~18</div><div class="lbl">anni al 4%</div></div>
+        <div class="stat-pill"><div class="val" style="color:var(--muted)">~36</div><div class="lbl">anni al 2%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. INTERESSE COMPOSTO -->
+  <section id="s12">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Interesse composto</h2>
+    </div>
+    <div class="callout">
+      Il motore silenzioso di tutto. Einstein (forse) lo chiamò "l'ottava meraviglia del mondo."
+    </div>
+
+    <!-- CHART: Interesse composto — capitale vs rendita -->
+    <div class="chart-wrap">
+      <div class="chart-title">⚙️ PAC €600/mese per 20 anni al 7%: capitale versato vs portafoglio reale</div>
+      <canvas id="chartCompound" height="280"></canvas>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-pill"><div class="val" style="color:var(--ink)">€144k</div><div class="lbl">Capitale versato (20 anni × €600/mese)</div></div>
+      <div class="stat-pill"><div class="val" style="color:var(--accent3)">€310k</div><div class="lbl">Portafoglio finale stimato</div></div>
+      <div class="stat-pill"><div class="val" style="color:var(--accent1)">€166k</div><div class="lbl">Rendita generata — più del capitale</div></div>
+    </div>
+    <div class="rule-highlight">
+      ⏳ Iniziare presto vale più che investire tanto tardi. <span>€100 investiti a 25 anni valgono più di €200 investiti a 35 anni</span> a parità di rendimento.
+    </div>
+  </section>
+
+  <!-- 13. BTP & FONDO PENSIONE -->
+  <section id="s13">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>BTP e Fondo Pensione</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card card-accent-green">
+        <h3>🇮🇹 BTP — Buoni del Tesoro Poliennali</h3>
+        <p>Obbligazione emessa dallo Stato italiano. Rischio molto basso (ma non zero: vedi Argentina, Grecia).</p>
+        <ul class="styled" style="margin-top:12px; font-size:.92rem">
+          <li><strong>Tassazione agevolata:</strong> 12,5% sulle plusvalenze (vs 26% per ETF)</li>
+          <li>Acquisto su mercato MOT tramite Fineco, lotto min. €1.000</li>
+          <li>Guarda sempre lo <strong>YTM lordo</strong>, non la cedola nominale</li>
+          <li>Zero rischio di prezzo se tenuti a scadenza — sai esattamente quanto ricevi</li>
+        </ul>
+        <div class="warning" style="margin-top:14px">
+          <strong>Uso ideale:</strong> obiettivi a data certa (es. fondo casa con scadenza allineata all'acquisto).
+        </div>
+      </div>
+      <div class="card card-accent-blue">
+        <h3>🏦 Fondo Pensione</h3>
+        <p>Strumento previdenziale integrativo all'INPS. Contribuisci durante la vita lavorativa e ottieni rendita/capitale a ~65 anni.</p>
+        <ul class="styled" style="margin-top:12px; font-size:.92rem">
+          <li><strong>Vantaggio fiscale:</strong> contributi deducibili IRPEF fino a €5.164/anno</li>
+          <li>Con aliquota marginale 35%: ogni €1.000 versati costano effettivamente €650</li>
+          <li>I soldi sono vincolati fino alla pensione (con eccezioni per spese gravi)</li>
+          <li>Il vantaggio scala con l'aliquota marginale — cresce al crescere del reddito</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHART: Tassazione BTP vs ETF -->
+    <div class="chart-wrap">
+      <div class="chart-title">💰 Vantaggio fiscale BTP vs ETF su plusvalenza €10.000</div>
+      <canvas id="chartTax" height="220"></canvas>
+    </div>
+
+    <h3>Azioni vs Bond — quando usare cosa</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Azioni (ETF)</th><th>Bond / BTP</th></tr></thead>
+        <tbody>
+          <tr><td>Cosa sei</td><td>Proprietario (equity)</td><td>Creditore (debito)</td></tr>
+          <tr><td>Rendimento atteso</td><td><span class="badge badge-green">~7% reale lungo periodo</span></td><td><span class="badge badge-amber">~1–3% reale</span></td></tr>
+          <tr><td>Volatilità</td><td><span class="badge badge-red">Alta</span></td><td><span class="badge badge-green">Bassa</span></td></tr>
+          <tr><td>Orizzonte ideale</td><td>10+ anni</td><td>Allineato a scadenza</td></tr>
+          <tr><td>Uso tipico</td><td>Crescita patrimonio, pensione, FIRE</td><td>Fondo casa, obiettivi a data certa</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 14. ERRORI COMUNI -->
+  <section id="s14">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>Errori comuni da evitare</h2>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px">
+      <div class="card" style="border-left:4px solid var(--accent1); display:flex; gap:20px; align-items:flex-start">
+        <div style="font-size:2rem; line-height:1; flex-shrink:0">⏱️</div>
+        <div>
+          <h3 style="margin:0 0 6px; color:var(--accent1)">Market timing</h3>
+          <p style="margin:0; font-size:.93rem">Cercare di comprare prima che salga e vendere prima che scenda. Non funziona nemmeno per i professionisti. Il costo di essere fuori dal mercato nei <strong>10 giorni migliori dell'anno dimezza il rendimento decennale</strong>.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid #dc2626; display:flex; gap:20px; align-items:flex-start">
+        <div style="font-size:2rem; line-height:1; flex-shrink:0">📉</div>
+        <div>
+          <h3 style="margin:0 0 6px; color:#dc2626">Vendere durante i crolli</h3>
+          <p style="margin:0; font-size:.93rem">Il mercato crolla, il grafico fa paura, si vende per "limitare le perdite". È esattamente il momento sbagliato: si cristallizza la perdita e si manca la ripresa. <strong>I crolli sono saldi, non emergenze.</strong></p>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--accent4); display:flex; gap:20px; align-items:flex-start">
+        <div style="font-size:2rem; line-height:1; flex-shrink:0">🔄</div>
+        <div>
+          <h3 style="margin:0 0 6px; color:var(--accent4)">Sovra-trading</h3>
+          <p style="margin:0; font-size:.93rem">Cambiare continuamente composizione del portafoglio genera commissioni, tasse e decisioni emotive. <strong>Un portafoglio noioso è un portafoglio che funziona.</strong></p>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid #6366f1; display:flex; gap:20px; align-items:flex-start">
+        <div style="font-size:2rem; line-height:1; flex-shrink:0">🇮🇹</div>
+        <div>
+          <h3 style="margin:0 0 6px; color:#6366f1">Home bias</h3>
+          <p style="margin:0; font-size:.93rem">Sovrappesare il mercato italiano per familiarità. Il mercato italiano è <strong>~1% del mercato mondiale</strong>. Diversificare globalmente è razionale, non un capriccio.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--accent3); display:flex; gap:20px; align-items:flex-start">
+        <div style="font-size:2rem; line-height:1; flex-shrink:0">🎰</div>
+        <div>
+          <h3 style="margin:0 0 6px; color:var(--accent3)">Cercare il "prossimo Amazon"</h3>
+          <p style="margin:0; font-size:.93rem">Per ogni Amazon ci sono migliaia di aziende che hanno deluso. La distribuzione dei ritorni azionari è molto asimmetrica: <strong>pochi titoli fanno la quasi totalità dei guadagni</strong>. Comprare tutto il mercato garantisce di prenderne parte.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART: Costo del market timing -->
+    <div class="chart-wrap" style="margin-top:24px">
+      <div class="chart-title">🎯 Costo del market timing — impatto dei 10 giorni migliori su €10.000 (S&P 500, 20 anni)</div>
+      <canvas id="chartTiming" height="220"></canvas>
+    </div>
+  </section>
+
+  <!-- SIMULATORI INTERATTIVI -->
+  <section id="simulatori">
+    <div class="section-header">
+      <span class="section-num" style="background:#f0f4ff; color:var(--accent2)">SIM</span>
+      <h2>Simulatori interattivi</h2>
+    </div>
+    <p>Modifica i parametri e i grafici si aggiornano in tempo reale.</p>
+
+    <!-- ── SIM 1: PAC ── -->
+    <div class="sim-card" id="sim-pac">
+      <div class="sim-header">
+        <span class="sim-icon">📈</span>
+        <div>
+          <div class="sim-title">Simulatore PAC — Piano di Accumulo</div>
+          <div class="sim-sub">Quanto vale il tuo portafoglio nel tempo?</div>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <div class="sim-control">
+          <label>Versamento mensile <strong id="pac-monthly-val">€600</strong></label>
+          <input type="range" min="50" max="5000" step="50" value="600" id="pac-monthly" oninput="updatePAC()">
+        </div>
+        <div class="sim-control">
+          <label>Anni di investimento <strong id="pac-years-val">20 anni</strong></label>
+          <input type="range" min="5" max="40" step="1" value="20" id="pac-years" oninput="updatePAC()">
+        </div>
+        <div class="sim-control">
+          <label>Rendimento annuo atteso <strong id="pac-rate-val">7%</strong></label>
+          <input type="range" min="1" max="12" step="0.5" value="7" id="pac-rate" oninput="updatePAC()">
+        </div>
+        <div class="sim-control">
+          <label>TER annuo <strong id="pac-ter-val">0.20%</strong></label>
+          <input type="range" min="0.05" max="2.5" step="0.05" value="0.2" id="pac-ter" oninput="updatePAC()">
+        </div>
+      </div>
+      <div class="sim-results" id="pac-results">
+        <div class="sim-result-pill"><div class="sim-result-val" id="pac-versato">—</div><div class="sim-result-lbl">Capitale versato</div></div>
+        <div class="sim-result-pill accent-blue"><div class="sim-result-val" id="pac-finale">—</div><div class="sim-result-lbl">Portafoglio finale</div></div>
+        <div class="sim-result-pill accent-green"><div class="sim-result-val" id="pac-rendita">—</div><div class="sim-result-lbl">Rendita generata</div></div>
+        <div class="sim-result-pill accent-orange"><div class="sim-result-val" id="pac-moltiplicatore">—</div><div class="sim-result-lbl">Moltiplicatore</div></div>
+      </div>
+      <div class="chart-wrap" style="margin-top:0; border-top-left-radius:0; border-top-right-radius:0; border-top:none">
+        <canvas id="simPacChart" height="260"></canvas>
+      </div>
+    </div>
+
+    <!-- ── SIM 2: TER ── -->
+    <div class="sim-card" id="sim-ter">
+      <div class="sim-header">
+        <span class="sim-icon">💸</span>
+        <div>
+          <div class="sim-title">Simulatore costo TER</div>
+          <div class="sim-sub">Quanto ti costa davvero un fondo caro nel lungo periodo?</div>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <div class="sim-control">
+          <label>Capitale iniziale <strong id="ter-capital-val">€10.000</strong></label>
+          <input type="range" min="1000" max="200000" step="1000" value="10000" id="ter-capital" oninput="updateTER()">
+        </div>
+        <div class="sim-control">
+          <label>Versamento mensile <strong id="ter-monthly-val">€500</strong></label>
+          <input type="range" min="0" max="3000" step="50" value="500" id="ter-monthly" oninput="updateTER()">
+        </div>
+        <div class="sim-control">
+          <label>Anni <strong id="ter-years-val">30 anni</strong></label>
+          <input type="range" min="5" max="40" step="1" value="30" id="ter-years" oninput="updateTER()">
+        </div>
+        <div class="sim-control">
+          <label>Rendimento lordo <strong id="ter-rate-val">7%</strong></label>
+          <input type="range" min="2" max="12" step="0.5" value="7" id="ter-rate" oninput="updateTER()">
+        </div>
+        <div class="sim-control">
+          <label>TER basso (ETF) <strong id="ter-low-val">0.20%</strong></label>
+          <input type="range" min="0.05" max="1" step="0.05" value="0.2" id="ter-low" oninput="updateTER()">
+        </div>
+        <div class="sim-control">
+          <label>TER alto (fondo attivo) <strong id="ter-high-val">1.80%</strong></label>
+          <input type="range" min="0.5" max="3" step="0.1" value="1.8" id="ter-high" oninput="updateTER()">
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-result-pill accent-blue"><div class="sim-result-val" id="ter-result-low">—</div><div class="sim-result-lbl" id="ter-lbl-low">ETF (TER basso)</div></div>
+        <div class="sim-result-pill accent-orange"><div class="sim-result-val" id="ter-result-high">—</div><div class="sim-result-lbl" id="ter-lbl-high">Fondo attivo (TER alto)</div></div>
+        <div class="sim-result-pill accent-green"><div class="sim-result-val" id="ter-result-diff">—</div><div class="sim-result-lbl">Soldi persi in commissioni</div></div>
+      </div>
+      <div class="chart-wrap" style="margin-top:0; border-top-left-radius:0; border-top-right-radius:0; border-top:none">
+        <canvas id="simTerChart" height="260"></canvas>
+      </div>
+    </div>
+
+    <!-- ── SIM 3: PENSIONE / FIRE ── -->
+    <div class="sim-card" id="sim-fire">
+      <div class="sim-header">
+        <span class="sim-icon">🔥</span>
+        <div>
+          <div class="sim-title">Simulatore FIRE — Quando puoi smettere di lavorare?</div>
+          <div class="sim-sub">Basato sulla regola del 4%: ritiri il 4% del portafoglio all'anno, il resto cresce.</div>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <div class="sim-control">
+          <label>Età attuale <strong id="fire-age-val">30 anni</strong></label>
+          <input type="range" min="20" max="55" step="1" value="30" id="fire-age" oninput="updateFIRE()">
+        </div>
+        <div class="sim-control">
+          <label>Risparmio mensile <strong id="fire-saving-val">€1.000</strong></label>
+          <input type="range" min="100" max="10000" step="100" value="1000" id="fire-saving" oninput="updateFIRE()">
+        </div>
+        <div class="sim-control">
+          <label>Patrimonio attuale <strong id="fire-current-val">€5.000</strong></label>
+          <input type="range" min="0" max="500000" step="1000" value="5000" id="fire-current" oninput="updateFIRE()">
+        </div>
+        <div class="sim-control">
+          <label>Spesa annua desiderata a riposo <strong id="fire-spend-val">€24.000</strong></label>
+          <input type="range" min="6000" max="120000" step="1000" value="24000" id="fire-spend" oninput="updateFIRE()">
+        </div>
+        <div class="sim-control">
+          <label>Rendimento atteso <strong id="fire-rate-val">6%</strong></label>
+          <input type="range" min="2" max="10" step="0.5" value="6" id="fire-rate" oninput="updateFIRE()">
+        </div>
+      </div>
+      <div class="sim-results">
+        <div class="sim-result-pill accent-blue"><div class="sim-result-val" id="fire-target">—</div><div class="sim-result-lbl">Patrimonio target (25× spese)</div></div>
+        <div class="sim-result-pill accent-green"><div class="sim-result-val" id="fire-age-result">—</div><div class="sim-result-lbl">Età al FIRE</div></div>
+        <div class="sim-result-pill accent-orange"><div class="sim-result-val" id="fire-years-result">—</div><div class="sim-result-lbl">Anni di accumulo</div></div>
+      </div>
+      <div class="chart-wrap" style="margin-top:0; border-top-left-radius:0; border-top-right-radius:0; border-top:none">
+        <canvas id="simFireChart" height="260"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 9. CHECKLIST -->
+  <section id="s10">
+    <div class="section-header">
+      <span class="section-num">13</span>
+      <h2>Checklist operativa</h2>
+    </div>
+    <div class="card card-accent-green">
+      <h3 style="margin-top:0">Dal primo euro al primo acquisto</h3>
+      <ul class="checklist">
+        <li>Metti a posto il cashflow (entrate &gt; uscite con margine)</li>
+        <li>Costituisci il fondo emergenza (3–12 mesi di spese)</li>
+        <li>Definisci obiettivo e orizzonte temporale (min. 10 anni)</li>
+        <li>Accetta la filosofia del passivo investing</li>
+        <li>Scegli un indice globale (es. MSCI ACWI o FTSE All-World)</li>
+        <li>Trova l'ETF che lo replica meglio: TER basso, AUM &gt;500M€, Irlanda, replica fisica, Accumulazione</li>
+        <li>Scegli il broker (IB consigliato, o De Giro / Directa / Fineco per Italia)</li>
+        <li>Apri l'account (KYC: documento + residenza + questionari)</li>
+        <li>Deposita i fondi (annuncia il bonifico su IB)</li>
+        <li>Piazza un Limit Order vicino al prezzo di mercato, Time in Force: Day</li>
+        <li>Annota: data, ticker, prezzo, quantità, commissioni</li>
+        <li>Ripeti ogni mese con la cadenza scelta. <strong>Non guardare ogni giorno.</strong></li>
+      </ul>
+    </div>
+
+    <h3>Risorse consigliate</h3>
+    <div class="grid-2">
+      <div class="card">
+        <p>📚 <strong>"A Random Walk Down Wall Street"</strong><br><span style="font-size:.88rem;color:var(--muted)">Burton Malkiel — la bibbia del passivo investing</span></p>
+      </div>
+      <div class="card">
+        <p>🌐 <strong>justETF.com</strong><br><span style="font-size:.88rem;color:var(--muted)">Il miglior motore di ricerca ETF per investitori europei</span></p>
+      </div>
+      <div class="card">
+        <p>📊 <strong>curvo.eu/backtest</strong><br><span style="font-size:.88rem;color:var(--muted)">Backtest portafogli personalizzati, comunità italiana</span></p>
+      </div>
+      <div class="card">
+        <p>🎥 <strong>Ben Felix</strong> su YouTube<br><span style="font-size:.88rem;color:var(--muted)">Video su stock picking e diversificazione</span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Note dalla live <em>"From Zero to Hero"</em> · Alcune parti fiscali sono specifiche per contesti svizzero/italiano — verifica sempre con un consulente per la tua situazione.</p>
+</footer>
+
+<script>
+const COLORS = {
+  orange: '#e8480f',
+  blue: '#2563eb',
+  green: '#059669',
+  amber: '#d97706',
+  ink: '#1a1612',
+  muted: '#78716c',
+};
+
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#78716c';
+
+// ─── 0. INFLAZIONE (potere d'acquisto eroso) ───
+(function() {
+  const el = document.getElementById('chartInflation');
+  if (!el) return;
+  const ctx = el.getContext('2d');
+  const years = Array.from({length: 21}, (_, i) => i);
+  const nominal = years.map(() => 10000);
+  const real = years.map(y => Math.round(10000 / Math.pow(1.025, y)));
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years.map(y => y === 0 ? 'Oggi' : 'Anno ' + y),
+      datasets: [
+        { label: 'Soldi sul conto (nominale)', data: nominal, borderColor: '#9ca3af', backgroundColor: 'transparent', tension: 0, pointRadius: 0, borderWidth: 2, borderDash: [6,4] },
+        { label: 'Potere d\u2019acquisto reale', data: real, borderColor: '#e8480f', backgroundColor: 'rgba(232,72,15,.1)', fill: true, tension: .4, pointRadius: 0, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } }, tooltip: { callbacks: { label: c => ' \u20ac' + c.raw.toLocaleString('it') } } },
+      scales: {
+        y: { beginAtZero: true, ticks: { callback: v => '\u20ac' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { ticks: { maxTicksLimit: 8 }, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 1. CRESCITA COMPOSTA ───
+(function() {
+  const ctx = document.getElementById('chartGrowth').getContext('2d');
+  const years = Array.from({length: 31}, (_, i) => i);
+  const calc = (rate) => years.map(y => Math.round(10000 * Math.pow(1 + rate, y)));
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years.map(y => y === 0 ? 'Oggi' : `Anno ${y}`),
+      datasets: [
+        { label: '7% (scenario ottimistico)', data: calc(0.07), borderColor: COLORS.green, backgroundColor: 'rgba(5,150,105,.08)', tension: .4, pointRadius: 0, borderWidth: 2.5 },
+        { label: '5% (realistico)', data: calc(0.05), borderColor: COLORS.blue, backgroundColor: 'rgba(37,99,235,.08)', tension: .4, pointRadius: 0, borderWidth: 2.5 },
+        { label: '2% (reale netto)', data: calc(0.02), borderColor: COLORS.amber, backgroundColor: 'rgba(217,119,6,.08)', tension: .4, pointRadius: 0, borderWidth: 2 },
+        { label: '0% (cash, perde contro inflazione)', data: calc(0), borderColor: '#ccc', backgroundColor: 'transparent', tension: .4, pointRadius: 0, borderWidth: 1.5, borderDash: [6,4] },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } } },
+      scales: {
+        y: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { ticks: { maxTicksLimit: 7 }, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 2. SPIVA ───
+(function() {
+  const ctx = document.getElementById('chartSpiva').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Large Cap (USA)', 'Mid Cap (USA)', 'Small Cap (USA)', 'Europa', 'Emergenti'],
+      datasets: [
+        { label: 'Sottoperformano il mercato', data: [92, 95, 93, 88, 85], backgroundColor: COLORS.orange, borderRadius: 8 },
+        { label: 'Battono il mercato', data: [8, 5, 7, 12, 15], backgroundColor: '#e5e7eb', borderRadius: 8 },
+      ]
+    },
+    options: {
+      responsive: true,
+      indexAxis: 'y',
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.raw}%` } }
+      },
+      scales: {
+        x: { stacked: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#f0ece6' } },
+        y: { stacked: true, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 3. IMPATTO TER ───
+(function() {
+  const ctx = document.getElementById('chartTer').getContext('2d');
+  const years = 30;
+  const initial = 10000;
+  const gross = 0.05;
+  const tiers = [
+    { label: 'TER 0.07% (VT)', ter: 0.0007, color: COLORS.green },
+    { label: 'TER 0.22% (VWCE)', ter: 0.0022, color: COLORS.blue },
+    { label: 'TER 0.50% (ETF tematico)', ter: 0.005, color: COLORS.amber },
+    { label: 'TER 1.50% (fondo attivo)', ter: 0.015, color: COLORS.orange },
+    { label: 'TER 2.50% (fondo bancario)', ter: 0.025, color: '#dc2626' },
+  ];
+  const labels = Array.from({length: years + 1}, (_, i) => i === 0 ? 'Oggi' : `${i}a`);
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: tiers.map(t => ({
+        label: t.label,
+        data: Array.from({length: years + 1}, (_, y) => Math.round(initial * Math.pow(1 + gross - t.ter, y))),
+        borderColor: t.color,
+        backgroundColor: 'transparent',
+        tension: .4,
+        pointRadius: 0,
+        borderWidth: 2.2
+      }))
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true, font: { size: 11 } } } },
+      scales: {
+        y: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { ticks: { maxTicksLimit: 8 }, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 4. MARKET CAP ───
+(function() {
+  const ctx = document.getElementById('chartMarket').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['USA', 'Europa', 'Giappone', 'Altri Sviluppati', 'Emergenti (Cina, India…)', 'Frontiera'],
+      datasets: [{
+        data: [63, 15, 6, 5, 10, 0.4],
+        backgroundColor: [COLORS.blue, '#6366f1', '#8b5cf6', '#a78bfa', COLORS.amber, '#d1d5db'],
+        borderWidth: 3, borderColor: '#fff', hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'right', labels: { padding: 16, usePointStyle: true } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+      },
+      cutout: '55%'
+    }
+  });
+})();
+
+// ─── 5. ASSET ALLOCATION ───
+(function() {
+  const ctx = document.getElementById('chartAllocation').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Azioni globali (ETF All-World)', 'Bond (ETF obbligazionario)', 'Cash / Liquidità', 'Speculativo / Satellite'],
+      datasets: [{
+        data: [70, 20, 5, 5],
+        backgroundColor: [COLORS.blue, COLORS.green, COLORS.amber, COLORS.orange],
+        borderWidth: 3, borderColor: '#fff', hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'right', labels: { padding: 16, usePointStyle: true } },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+      },
+      cutout: '55%'
+    }
+  });
+})();
+
+// ─── 6. DCA vs LUMP SUM ───
+(function() {
+  const ctx = document.getElementById('chartDCA').getContext('2d');
+  const months = Array.from({length: 121}, (_, i) => i);
+  const monthly = 1000;
+  const r = 0.05 / 12;
+  // Lump sum: €120k subito
+  const lump = months.map(m => Math.round(120000 * Math.pow(1 + r, m)));
+  // DCA: €1000/mese
+  const dca = months.map(m => {
+    let v = 0;
+    for (let i = 0; i < m; i++) v += monthly * Math.pow(1 + r, m - i);
+    return Math.round(v);
+  });
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months.map(m => m % 12 === 0 ? `Anno ${m/12}` : ''),
+      datasets: [
+        { label: 'Lump Sum (€120k subito)', data: lump, borderColor: COLORS.blue, backgroundColor: 'rgba(37,99,235,.07)', tension: .4, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'DCA (€1.000/mese)', data: dca, borderColor: COLORS.orange, backgroundColor: 'rgba(232,72,15,.07)', tension: .4, pointRadius: 0, borderWidth: 2.5 },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } } },
+      scales: {
+        y: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { ticks: { maxTicksLimit: 11 }, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 7. BOND: prezzo vs tassi ───
+(function() {
+  const ctx = document.getElementById('chartBond').getContext('2d');
+  const tassi = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
+  const prezzi = tassi.map(r => Math.round((100 / Math.pow(1 + r/100, 10)) * 100) / 100);
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: tassi.map(t => t + '%'),
+      datasets: [{
+        label: 'Prezzo del Bond (€)',
+        data: prezzi,
+        borderColor: COLORS.orange,
+        backgroundColor: 'rgba(232,72,15,.1)',
+        tension: .4,
+        pointRadius: 5,
+        pointBackgroundColor: COLORS.orange,
+        fill: true,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` €${ctx.raw}` } },
+        annotation: {}
+      },
+      scales: {
+        x: { title: { display: true, text: 'Tasso di interesse di mercato' }, grid: { display: false } },
+        y: { title: { display: true, text: 'Prezzo del Bond (€)' }, ticks: { callback: v => '€' + v }, grid: { color: '#f0ece6' } }
+      }
+    }
+  });
+})();
+
+// ─── 8. DURATION effect ───
+(function() {
+  const ctx = document.getElementById('chartDuration').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1 anno', '5 anni', '10 anni', '20 anni', '30 anni'],
+      datasets: [{
+        label: 'Guadagno % se tassi scendono da 3% a 2%',
+        data: [0.97, 4.8, 10.3, 20.1, 34.5],
+        backgroundColor: [COLORS.amber, COLORS.green, COLORS.blue, '#6366f1', COLORS.orange],
+        borderRadius: 10,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` +${ctx.raw}%` } }
+      },
+      scales: {
+        y: { ticks: { callback: v => v + '%' }, grid: { color: '#f0ece6' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+})();
+// ─── 9. STORIA DEI MERCATI (simulata) ───
+(function() {
+  const ctx = document.getElementById('chartHistory').getContext('2d');
+  // Simulated index growth with crash events marked
+  const years = Array.from({length: 51}, (_, i) => 1975 + i);
+  // Approximate real growth path with known crash periods
+  const crashYears = { 1987: -0.33, 2000: -0.20, 2001: -0.15, 2002: -0.10, 2008: -0.38, 2009: 0.28, 2020: -0.30 };
+  let val = 1000;
+  const vals = [val];
+  for (let i = 1; i < 51; i++) {
+    const yr = 1975 + i;
+    const crash = crashYears[yr];
+    if (crash !== undefined) {
+      val = val * (1 + crash);
+    } else {
+      val = val * (1 + (Math.random() * 0.12 + 0.07));
+    }
+    vals.push(Math.round(val));
+  }
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [{
+        label: 'Valore portafoglio (base €1.000 nel 1975)',
+        data: vals,
+        borderColor: COLORS.blue,
+        backgroundColor: 'rgba(37,99,235,.1)',
+        fill: true,
+        tension: .4,
+        pointRadius: 0,
+        borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' €' + ctx.raw.toLocaleString('it') } }
+      },
+      scales: {
+        y: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { ticks: { maxTicksLimit: 11 }, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 10. INTERESSE COMPOSTO ───
+(function() {
+  const ctx = document.getElementById('chartCompound').getContext('2d');
+  const months = Array.from({length: 241}, (_, i) => i);
+  const r = 0.07 / 12;
+  const monthly = 600;
+  const versato = months.map(m => m * monthly);
+  const portafoglio = months.map(m => {
+    let v = 0;
+    for (let i = 0; i < m; i++) v += monthly * Math.pow(1 + r, m - i);
+    return Math.round(v);
+  });
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months.map(m => m % 24 === 0 ? `Anno ${m/12}` : ''),
+      datasets: [
+        { label: 'Capitale versato', data: versato, borderColor: COLORS.muted, backgroundColor: 'rgba(120,113,108,.1)', fill: true, tension: 0, pointRadius: 0, borderWidth: 1.5, borderDash: [6,3] },
+        { label: 'Portafoglio reale (7%)', data: portafoglio, borderColor: COLORS.green, backgroundColor: 'rgba(5,150,105,.12)', fill: true, tension: .4, pointRadius: 0, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } } },
+      scales: {
+        y: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { ticks: { maxTicksLimit: 11 }, grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 11. TASSAZIONE BTP vs ETF ───
+(function() {
+  const ctx = document.getElementById('chartTax').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['BTP (12.5%)', 'ETF / Azioni (26%)', 'Differenza risparmiata'],
+      datasets: [{
+        label: 'Imposta su €10.000 di plusvalenza',
+        data: [1250, 2600, 1350],
+        backgroundColor: [COLORS.green, COLORS.orange, COLORS.blue],
+        borderRadius: 10,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' €' + ctx.raw.toLocaleString('it') } }
+      },
+      scales: {
+        y: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ─── 12. COSTO MARKET TIMING ───
+(function() {
+  const ctx = document.getElementById('chartTiming').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Sempre investito', 'Mancati 10 giorni migliori', 'Mancati 20 giorni', 'Mancati 30 giorni', 'Mancati 40 giorni'],
+      datasets: [{
+        label: 'Valore finale €10.000 su 20 anni',
+        data: [67000, 31200, 18300, 11200, 7100],
+        backgroundColor: [COLORS.green, COLORS.amber, COLORS.orange, '#dc2626', '#991b1b'],
+        borderRadius: 10,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      indexAxis: 'y',
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' €' + ctx.raw.toLocaleString('it') } }
+      },
+      scales: {
+        x: { ticks: { callback: v => '€' + v.toLocaleString('it') }, grid: { color: '#f0ece6' } },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+})();
+
+// ══════════════════════════════════════════════
+//  SIMULATORI INTERATTIVI
+// ══════════════════════════════════════════════
+// ══════════════════════════════════════════════
+//  SIMULATORI INTERATTIVI
+// ══════════════════════════════════════════════
+
+const fmt  = (n) => '€' + Math.round(n).toLocaleString('it');
+const fmtBig = (n) => {
+  if (n >= 1000000) return '€' + (n/1000000).toFixed(2) + 'M';
+  if (n >= 1000) return '€' + (Math.round(n/100)/10).toFixed(1) + 'k';
+  return '€' + Math.round(n);
+};
+
+// ── PAC ──
+let pacChart = null;
+function updatePAC() {
+  const monthly = +document.getElementById('pac-monthly').value;
+  const years   = +document.getElementById('pac-years').value;
+  const rate    = +document.getElementById('pac-rate').value / 100;
+  const ter     = +document.getElementById('pac-ter').value / 100;
+  const r       = (rate - ter) / 12;
+  const months  = years * 12;
+
+  document.getElementById('pac-monthly-val').textContent = fmt(monthly);
+  document.getElementById('pac-years-val').textContent   = years + ' anni';
+  document.getElementById('pac-rate-val').textContent    = (+document.getElementById('pac-rate').value) + '%';
+  document.getElementById('pac-ter-val').textContent     = parseFloat(document.getElementById('pac-ter').value).toFixed(2) + '%';
+
+  const versato = [], portafoglio = [], labels = [];
+  for (let m = 0; m <= months; m++) {
+    versato.push(m * monthly);
+    let v = 0;
+    for (let i = 0; i < m; i++) v += monthly * Math.pow(1 + r, m - i);
+    portafoglio.push(Math.round(v));
+    labels.push(m % 12 === 0 ? 'Anno ' + (m/12) : '');
+  }
+
+  const finale  = portafoglio[portafoglio.length - 1];
+  const cap     = versato[versato.length - 1];
+  const rendita = finale - cap;
+
+  document.getElementById('pac-versato').textContent      = fmtBig(cap);
+  document.getElementById('pac-finale').textContent       = fmtBig(finale);
+  document.getElementById('pac-rendita').textContent      = fmtBig(rendita);
+  document.getElementById('pac-moltiplicatore').textContent = 'x' + (finale/cap).toFixed(2);
+
+  if (pacChart) pacChart.destroy();
+  pacChart = new Chart(document.getElementById('simPacChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Capitale versato', data: versato, borderColor: '#d1d5db', backgroundColor: 'rgba(209,213,219,.3)', fill: true, tension: 0, pointRadius: 0, borderWidth: 1.5, borderDash: [5,3] },
+        { label: 'Portafoglio reale', data: portafoglio, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,.12)', fill: true, tension: .4, pointRadius: 0, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true, animation: { duration: 280 },
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } }, tooltip: { callbacks: { label: c => ' ' + fmt(c.raw) } } },
+      scales: { y: { ticks: { callback: v => fmtBig(v) }, grid: { color: '#f0ece6' } }, x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } } }
+    }
+  });
+}
+updatePAC();
+
+// ── TER ──
+let terChart = null;
+function updateTER() {
+  const capital = +document.getElementById('ter-capital').value;
+  const monthly = +document.getElementById('ter-monthly').value;
+  const years   = +document.getElementById('ter-years').value;
+  const rate    = +document.getElementById('ter-rate').value / 100;
+  const terLow  = +document.getElementById('ter-low').value / 100;
+  const terHigh = +document.getElementById('ter-high').value / 100;
+
+  document.getElementById('ter-capital-val').textContent = fmtBig(capital);
+  document.getElementById('ter-monthly-val').textContent = fmt(monthly);
+  document.getElementById('ter-years-val').textContent   = years + ' anni';
+  document.getElementById('ter-rate-val').textContent    = (+document.getElementById('ter-rate').value) + '%';
+  document.getElementById('ter-low-val').textContent     = parseFloat(document.getElementById('ter-low').value).toFixed(2) + '%';
+  document.getElementById('ter-high-val').textContent    = parseFloat(document.getElementById('ter-high').value).toFixed(1) + '%';
+
+  const months = years * 12;
+  const calc = (ter) => {
+    const r = (rate - ter) / 12;
+    const vals = [];
+    for (let m = 0; m <= months; m++) {
+      let v = capital * Math.pow(1 + r, m);
+      for (let i = 0; i < m; i++) v += monthly * Math.pow(1 + r, m - i);
+      vals.push(Math.round(v));
+    }
+    return vals;
+  };
+
+  const low  = calc(terLow);
+  const high = calc(terHigh);
+  const labels = Array.from({length: months+1}, (_, m) => m % 12 === 0 ? 'Anno ' + (m/12) : '');
+
+  const diff = low[low.length-1] - high[high.length-1];
+  document.getElementById('ter-result-low').textContent  = fmtBig(low[low.length-1]);
+  document.getElementById('ter-result-high').textContent = fmtBig(high[high.length-1]);
+  document.getElementById('ter-result-diff').textContent = fmtBig(diff);
+  document.getElementById('ter-lbl-low').textContent  = 'ETF (TER ' + parseFloat(document.getElementById('ter-low').value).toFixed(2) + '%)';
+  document.getElementById('ter-lbl-high').textContent = 'Fondo attivo (TER ' + parseFloat(document.getElementById('ter-high').value).toFixed(1) + '%)';
+
+  if (terChart) terChart.destroy();
+  terChart = new Chart(document.getElementById('simTerChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'ETF TER ' + (terLow*100).toFixed(2) + '%', data: low, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,.08)', fill: true, tension: .4, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'Fondo attivo TER ' + (terHigh*100).toFixed(1) + '%', data: high, borderColor: '#e8480f', backgroundColor: 'rgba(232,72,15,.08)', fill: true, tension: .4, pointRadius: 0, borderWidth: 2.5 }
+      ]
+    },
+    options: {
+      responsive: true, animation: { duration: 280 },
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } }, tooltip: { callbacks: { label: c => ' ' + fmt(c.raw) } } },
+      scales: { y: { ticks: { callback: v => fmtBig(v) }, grid: { color: '#f0ece6' } }, x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } } }
+    }
+  });
+}
+updateTER();
+
+// ── FIRE ──
+let fireChart = null;
+function updateFIRE() {
+  const age     = +document.getElementById('fire-age').value;
+  const saving  = +document.getElementById('fire-saving').value;
+  const current = +document.getElementById('fire-current').value;
+  const spend   = +document.getElementById('fire-spend').value;
+  const rate    = +document.getElementById('fire-rate').value / 100;
+
+  document.getElementById('fire-age-val').textContent     = age + ' anni';
+  document.getElementById('fire-saving-val').textContent  = fmt(saving);
+  document.getElementById('fire-current-val').textContent = fmtBig(current);
+  document.getElementById('fire-spend-val').textContent   = fmtBig(spend);
+  document.getElementById('fire-rate-val').textContent    = (+document.getElementById('fire-rate').value) + '%';
+
+  const target = spend * 25;
+  const r = rate / 12;
+  const maxYears = 55;
+  let fireYear = null, v = current;
+  const vals = [Math.round(v)], labels = [age + ' (oggi)'];
+
+  for (let m = 1; m <= maxYears * 12; m++) {
+    v = v * (1 + r) + saving;
+    if (m % 12 === 0) {
+      const yr = age + m/12;
+      vals.push(Math.round(v));
+      labels.push(yr + ' anni');
+      if (fireYear === null && v >= target) fireYear = yr;
+    }
+  }
+
+  document.getElementById('fire-target').textContent = fmtBig(target);
+  if (fireYear !== null) {
+    document.getElementById('fire-age-result').textContent   = Math.round(fireYear) + ' anni';
+    document.getElementById('fire-years-result').textContent = Math.round(fireYear - age) + ' anni';
+  } else {
+    document.getElementById('fire-age-result').textContent   = '> ' + (age + maxYears) + 'a';
+    document.getElementById('fire-years-result').textContent = 'Aumenta risparmio';
+  }
+
+  const cutoff = fireYear ? Math.min(Math.round(fireYear - age) + 5, vals.length - 1) : vals.length - 1;
+  const tv = vals.slice(0, cutoff + 1), tl = labels.slice(0, cutoff + 1);
+
+  if (fireChart) fireChart.destroy();
+  fireChart = new Chart(document.getElementById('simFireChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: tl,
+      datasets: [
+        { label: 'Patrimonio accumulato', data: tv, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,.1)', fill: true, tension: .4, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'Target FIRE (25× spese)', data: tv.map(() => target), borderColor: '#e8480f', backgroundColor: 'transparent', borderDash: [8,4], tension: 0, pointRadius: 0, borderWidth: 2 }
+      ]
+    },
+    options: {
+      responsive: true, animation: { duration: 280 },
+      plugins: { legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } }, tooltip: { callbacks: { label: c => ' ' + fmt(c.raw) } } },
+      scales: { y: { ticks: { callback: v => fmtBig(v) }, grid: { color: '#f0ece6' } }, x: { ticks: { maxTicksLimit: 12 }, grid: { display: false } } }
+    }
+  });
+}
+updateFIRE();
+</script>
+</body>
+</html>
